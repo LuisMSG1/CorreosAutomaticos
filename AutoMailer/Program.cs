@@ -1,52 +1,70 @@
 ﻿
 
-string ? s_carpeta;
-bool b_carpetaExiste;
-bool b_carpetaVacia;
-string [] s_archivos;
-string s_extencionArchivo;
-string s_archivo;
-bool b_debuger=true;
+using System.IO.Compression;
 
+string ? s_archivo;
+bool b_archivoExiste;
+bool b_rutaVacia;
+bool b_debuger=true;
+string s_ext_archivo;
+string ? s_ruta;
+string s_zip_b="c9a58fda-6653-44b6-a98c-6c344239f572.zip";
+string s_zip_m="VistaPrevia.zip";
 
 Console.WriteLine("AutoMailer\nProyecto de automatización de correos\nVersión 0.1");
 
-Console.WriteLine("Introduce la carpeta de trabajo");
+Console.WriteLine("Introduce la ruta de trabajo");
 if (b_debuger)
 {
-    s_carpeta="C:/Users/LUIS/Desktop/Luis/programas/Correos";
+    s_archivo=$"C:/Users/LUIS/Desktop/Luis/programas/CorreosAutomaticos/{s_zip_b}";
     
 } else
 {
-    s_carpeta=Console.ReadLine();
+    s_archivo=Console.ReadLine();
 }
-b_carpetaVacia=string.IsNullOrWhiteSpace(s_carpeta);
-if (b_carpetaVacia)
+b_rutaVacia=string.IsNullOrWhiteSpace(s_archivo);
+if (b_rutaVacia)
 {
     Console.WriteLine("Necesitas colocar una ruta, adios");
     return;
 }
 
-b_carpetaExiste=Directory.Exists(s_carpeta);
+b_archivoExiste=File.Exists(s_archivo);
 
-if (!b_carpetaExiste)
+if (!b_archivoExiste)
 {
-    Console.WriteLine($"La carpeta: {s_carpeta} no existe, adios ");
+    Console.WriteLine($"El archivo: {s_archivo} no existe, adios ");
     return;
 }
 
-Console.WriteLine($"Carpeta Indicada: {s_carpeta}");
+Console.WriteLine($"Ruta Indicada: {s_archivo}");
 
-s_archivos = Directory.GetFiles(s_carpeta);
-int i=0;
-foreach(string s_ruta in s_archivos )
+s_ext_archivo = Path.GetExtension(s_archivo);
+s_ruta=s_archivo;
+s_archivo =Path.GetFileName(s_archivo);
+
+bool b_zip = string.Equals(s_ext_archivo,".zip",StringComparison.OrdinalIgnoreCase);
+if (!b_zip)
 {
-    s_archivo=Path.GetExtension(s_ruta);
-    if (s_archivo==".zip")
-    {
-        i++;
-        Console.WriteLine($"Archivos .zip encontrados: {s_ruta}");
-    }
-    Console.WriteLine($"Se encontraron: {i} zips");
+    Console.WriteLine("No se encontre nigun .zip");
+    return;
 }
+    
+Console.WriteLine($"Archivos .zip encontrados: {s_archivo}");
+try {
+    using ZipArchive archivoZip= ZipFile.OpenRead(s_ruta);
+    int i=0;
+    foreach (ZipArchiveEntry entry in archivoZip.Entries)
+    {
+        Console.WriteLine($"Nombre archivo: {entry.FullName}");
+        i++;
+    }
+    Console.WriteLine($"Numero de archivos: {i}");
+    } catch (InvalidDataException)
+    {
+        Console.WriteLine($"Error zip que no puede caminar (invalido)");
+        return;
+    }
+
+
 
