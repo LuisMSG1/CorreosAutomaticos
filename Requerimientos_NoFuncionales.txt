@@ -1,0 +1,4 @@
+RNF-01: El sistema debe ser compatible con linux y windows
+RNF-02: La extraccion debe protegerse contra ataques Zip Slip
+RNF-03: El sistema debe permitir cambiar destinatarios sin cambiar el codigo fuente
+RNF-04: El sitsema debe mantener tiempos de ejecucion razonables

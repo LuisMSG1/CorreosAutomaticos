@@ -1,0 +1,7 @@
+Requerimientos Funcionales
+
+RF-01: El sistema debe seleccionara un archivo zip
+RF-02: El sistema debe validar que el zip sea valido (Zip valido que no salga de la ruta segura, que no sea un zip corrupto)
+RF-03: El sistema debe descomprimir el zip 
+RF-04: El sistema debe renombrar  conforme un formato en este caso (nombre, mes, año, factura | complemento)
+RF-05: El sistema debe enviar los archivos renombrados por correo a ciertas personas. 
