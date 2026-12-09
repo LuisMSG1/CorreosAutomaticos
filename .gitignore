@@ -483,4 +483,21 @@ $RECYCLE.BIN/
 
 /VistaPrevia.zip
 /c9a58fda-6653-44b6-a98c-6c344239f572.zip
-/Extraidos
+/Extraidos/
+/carpeta/carpeta
+
+# Configuración personal
+configuracion.json
+
+# Configuración local de desarrollo
+ConfiguracionDesarrollo/desarrollo.json
+# AutoMailer local secrets and per-machine files
+/ConfiguracionDesarrollo/configuracion.json
+/ConfiguracionDesarrollo/desarrollo.json
+/ConfiguracionDesarrollo/oauth-client.json
+/ConfiguracionDesarrollo/tokens-oauth/
+.env
+.env.*
+!.env.example
+
+/carpeta/

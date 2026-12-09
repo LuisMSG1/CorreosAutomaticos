@@ -1,0 +1,11 @@
+{
+  "Nombre": "TU_NOMBRE",
+  "Apellido": "TU_APELLIDO",
+  "Destinatarios": [
+    "destinatario@example.com"
+  ],
+  "CC": [],
+  "CCO": [],
+  "FormatoFactura": "FACTURA {Apellido} {Nombre} {Mes} {Anio}",
+  "FormatoComplemento": "COMPLEMENTO DE PAGO {Apellido} {Nombre} {Mes} {Anio}"
+}
